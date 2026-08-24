@@ -1,5 +1,6 @@
 # Dar Pye
-Dar Pye es una aplicación de orientación vocacional desarrollada en Python junto con herramientas de inteligencia artificial.
+
+Dar Pye es una aplicación de orientación vocacional que corre directamente en el navegador, sin instalación ni dependencias.
 
 ![Portada](https://github.com/pmileti/DarPye/blob/main/capturas/0.png)
 
@@ -7,83 +8,29 @@ Dar Pye es una aplicación de orientación vocacional desarrollada en Python jun
 
 Durante muchos años, junto con el Equipo de Orientación Escolar (EOE) de la escuela, utilizamos Dar Pie, un viejo software de orientación vocacional con el que nuestros estudiantes proyectaban su futuro en función de sus gustos. En el año 2022 intentamos utilizarlo en las netbooks de Conectar Igualdad con Windows 10 y descubrimos que no está preparado para correr en ese sistema operativo, así que decidí hacer una nueva versión de cero inspirada en el Dar Pie original, pero con los cambios que consideramos fundamentales junto a las EOE: Viviana Labonia, Sandra Pérez y Mailén Pacheco, a quienes agradezco su valioso aporte y compañerismo :+1:
 
-# Modo de uso para devs:
+# Modo de uso:
 
-Esta aplicación utiliza Tkinter como GUI junto a otros módulos que deberán ser instalados: matplotlib, numpy, pandas, pillow y openai. Las dependencias están indicadas en el correspondiente archivo requirements.txt.
+Abrí `web/index.html` con doble clic. No requiere servidor, ni Python, ni instalación de ningún tipo: basta un navegador. La carpeta `web/` es autocontenida y puede copiarse a un pendrive o compartirse tal cual.
 
-## Versión de Python recomendada
+**Operación por teclado numérico** (además del arrastre con mouse):
 
-Las versiones de las dependencias están fijadas en `requirements.txt` (por ejemplo `numpy==1.19.5`, `pandas==1.1.5` y `matplotlib==3.3.4`) y solo compilan e instalan correctamente en **Python 3.9 o inferior**. Si utilizás una versión más nueva (3.10 o superior), la instalación de esos paquetes fallará al intentar compilarlos.
+- Etapa 1: `1` Me gusta · `2` No me gusta · `0` ¿Qué es eso?
+- Etapa 2: `↑`/`↓` navegar el listado · `1` Trabajo · `2` Proyecto de vida · `3` Pasatiempo · `4` Ya no me gusta
+- Etapa 3: `←`/`→` cambiar de lista · `↑`/`↓` seleccionar ítem · `1` En 1 año · `2` En 7 años · `3` En 15 años
+- Global: `Esc` salir · `F1` o `H` ayuda
 
-## Entorno virtual
+**Importante:** El cuento final utiliza la API de OpenAI. La clave API se ingresa en la etapa 4, vive solo en memoria durante la sesión y nunca se guarda en el código. Si tu navegador bloqueara el pedido desde `file://`, ejecutá `python -m http.server -d web` y abrí `http://localhost:8000`.
 
-Se recomienda utilizar un entorno virtual (`venv`) para aislar las dependencias del proyecto y no afectar los paquetes instalados en el sistema:
+# Para devs:
 
-### 1. Crear el entorno virtual
+- Sin dependencias ni build: HTML, CSS y JavaScript puros con `<script>` planos (los módulos ES no funcionan en `file://`).
+- Los 100 oficios viven embebidos en `web/datos.js`; para agregar o editar uno, modificá ese archivo.
+- El modelo de OpenAI se configura en la constante `MODELO` al tope de `web/etapa4.js`.
+- La documentación completa de la migración y los bugs corregidos está en [MIGRACION.md](MIGRACION.md) y [PLAN.md](PLAN.md).
 
-Desde la carpeta raíz del proyecto:
+# Versión de escritorio (Python, legacy):
 
-```
-python -m venv venv
-```
-
-### 2. Activar el entorno virtual
-
-**Windows (PowerShell):**
-
-```
-.\venv\Scripts\Activate.ps1
-```
-
-> **Nota:** Si PowerShell bloquea la ejecución del script con un error del tipo *"running scripts is disabled on this system"*, habilitá la ejecución de scripts para tu usuario con el siguiente comando y volvé a intentar:
->
-> ```
-> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -ScopeCurrentUser
-> ```
-
-**Windows (cmd):**
-
-```
-venv\Scripts\activate.bat
-```
-
-**Linux / macOS:**
-
-```
-source venv/bin/activate
-```
-
-Sabés que el entorno quedó activo porque aparece el prefijo `(venv)` al inicio de la línea de la consola.
-
-### 3. Instalar las dependencias
-
-Con el entorno virtual activado:
-
-```
-pip install -r requirements.txt
-```
-
-### 4. Configurar la API Key de OpenAI
-
-**Importante:** Esta aplicación utiliza el chat GPT-3 de OpenAI para generar un cuento final. En la línea 188 de stage4.py cada dev deberá colocar su propia API Key:
-
-```
-openai.api_key = "INGRESE SU API KEY AQUI"
-```
-
-### 5. Ejecutar la aplicación
-
-```
-python DarPye.pyw
-```
-
-### 6. Salir del entorno virtual
-
-Al finalizar la sesión de trabajo, para desactivar el entorno:
-
-```
-deactivate
-```
+La versión original en Python/Tkinter sigue disponible en la rama `main` del repositorio, junto con sus instrucciones de instalación (entorno virtual con Python 3.9). Esta rama contiene solo la versión web.
 
 # Acerca de la aplicación Dar Pye
 
