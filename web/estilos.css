@@ -1,0 +1,624 @@
+/* estilos.css - Hoja unica de DarPye web.
+   Paleta verde original, layout responsive, dropzones, cursores custom y estados de foco. */
+
+:root {
+  --verde-fondo: #90EE90;      /* paleGreen2, fondo de etapas 1, 3 y 4 */
+  --verde-fondo-alt: #7CCD7C;  /* paleGreen3, fondo de la etapa 2 */
+  --verde-borde: #2e7d32;
+  --verde-resalte: #c8f7c5;
+  --texto: #1b2a1b;
+  --azul-oscuro: #000080;      /* navy, color de instrucciones del original */
+  --panel-info: #ffffe0;       /* lightyellow, panel "Que es eso?" */
+  --panel-fin: #f0e68c;        /* khaki, paneles de transicion */
+  --puntero-soltar: url('punteros/openhand_100161.cur');
+  --puntero-agarrar: url('punteros/closedhand_100189.cur');
+  --puntero-dedito: url('punteros/pointinghand_100160.cur');
+  --puntero-reloj: url('punteros/clock_history_icon_160238.cur');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: var(--texto);
+  background: var(--verde-fondo);
+  cursor: var(--puntero-soltar), grab;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: var(--puntero-dedito), pointer;
+}
+
+[draggable="true"] {
+  cursor: var(--puntero-agarrar), grabbing;
+}
+
+/* Estado global de arrastre y de espera (reloj del original). */
+body.arrastrando,
+body.arrastrando * {
+  cursor: var(--puntero-agarrar), grabbing !important;
+}
+
+body.esperando {
+  cursor: var(--puntero-reloj), wait;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ---------- Secciones (una sola visible por vez) ---------- */
+
+main {
+  min-height: 100vh;
+}
+
+main > section {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: 1rem;
+}
+
+main > section.activa {
+  display: block;
+}
+
+#etapa2 {
+  background: var(--verde-fondo-alt);
+}
+
+#portada.activa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: var(--puntero-dedito), pointer;
+}
+
+#portada img {
+  max-width: 100%;
+  max-height: 100vh;
+  object-fit: contain;
+}
+
+/* ---------- Piezas comunes ---------- */
+
+.instruccion {
+  margin: 0.8rem auto;
+  padding: 0.5rem 1rem;
+  max-width: 95%;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--azul-oscuro);
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 2px solid var(--verde-borde);
+  background: #dff5df;
+  color: var(--texto);
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #23522a;
+  outline-offset: 2px;
+}
+
+/* ---------- Etapa 1 ---------- */
+
+.etapa1-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.6fr) minmax(220px, 300px);
+  gap: 1rem;
+  padding: 1rem;
+  align-items: center;
+}
+
+.columna-foto {
+  text-align: center;
+}
+
+#foto-oficio {
+  max-width: 100%;
+  max-height: 52vh;
+  border-radius: 10px;
+}
+
+.contador-fotos {
+  font-weight: bold;
+  margin: 0.6rem 0 0.3rem;
+}
+
+.panel-info {
+  background: var(--panel-info);
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+}
+
+.panel-info p {
+  margin: 0.3rem 0;
+}
+
+.info-nombre {
+  color: #b00000;
+  font-weight: bold;
+  font-size: 1.15em;
+}
+
+.columna-zonas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- Dropzones ---------- */
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 130px;
+  padding: 0.8rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.65);
+  border: 3px dashed var(--verde-borde);
+  border-radius: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dropzone.over {
+  border-style: solid;
+  border-color: #1b5e20;
+  background: var(--verde-resalte);
+}
+
+.dropzone img {
+  max-width: 90px;
+  max-height: 70px;
+}
+
+.dz-titulo {
+  font-weight: bold;
+  margin: 0;
+}
+
+.dz-pista {
+  font-size: 0.8rem;
+  color: #33503a;
+  margin: 0;
+}
+
+.dz-contador {
+  font-weight: bold;
+}
+
+/* ---------- Etapa 2 ---------- */
+
+.etapa2-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) minmax(180px, 1fr) minmax(300px, 1.4fr);
+  gap: 1rem;
+  padding: 1rem;
+  align-items: start;
+}
+
+.columna-lista h2 {
+  text-align: center;
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.columna-lista ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid #333;
+  border-radius: 10px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.columna-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 2px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.miniatura {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.seleccionado {
+  background: var(--panel-info) !important;
+  outline: 3px solid var(--azul-oscuro);
+  outline-offset: -3px;
+}
+
+.preview-img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 46vh;
+  border-radius: 10px;
+}
+
+.zona-drops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ---------- Etapa 3 ---------- */
+
+.etapa3-listas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem 1rem 0;
+}
+
+.lista-activa {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  outline: 3px solid var(--azul-oscuro);
+  outline-offset: 4px;
+}
+
+.linea-tiempo {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 2rem 1.5rem 1rem;
+}
+
+/* Linea punteada detras de los circulos. */
+.linea-tiempo::before {
+  content: "";
+  position: absolute;
+  top: 80px; /* la mitad del alto del circulo */
+  left: 8%;
+  right: 8%;
+  border-top: 5px dashed #23522a;
+}
+
+.nodo-tiempo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circulo-dropzone {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3px solid #000;
+  background: #fff;
+  overflow: hidden;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.circulo-dropzone.over {
+  background: var(--verde-resalte);
+  box-shadow: 0 0 0 5px #1b5e20;
+}
+
+.pila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 8px;
+}
+
+/* Estado vacio del circulo. */
+.pila:empty::after {
+  content: "Soltá acá";
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* Miniaturas circulares apiladas dentro de los circulos. */
+.pila img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nodo-titulo {
+  font-weight: bold;
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+/* ---------- Etapa 4 ---------- */
+
+.etapa4-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: start;
+}
+
+.panel-blanco {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.panel-blanco h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.area-destacada {
+  font-weight: bold;
+  margin: 0.2rem 0;
+}
+
+#pie {
+  display: block;
+  margin: 0.5rem auto 0;
+  max-width: 100%;
+}
+
+.texto-link {
+  font-size: 0.85rem;
+}
+
+.mapa-cfp {
+  display: block;
+  margin: 0.5rem auto;
+  max-height: 220px;
+}
+
+.fila-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.fila-logos img {
+  max-width: 110px;
+  max-height: 90px;
+  object-fit: contain;
+}
+
+.panel-cuento {
+  margin: 0 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #333;
+  border-radius: 10px;
+}
+
+.panel-cuento h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.panel-cuento label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+#api-key {
+  width: min(320px, 100%);
+  padding: 0.4rem;
+  border: 2px solid var(--verde-borde);
+  border-radius: 6px;
+  font: inherit;
+}
+
+#btn-cuento {
+  margin-left: 0.5rem;
+}
+
+.cuento {
+  margin-top: 0.8rem;
+  background: var(--panel-info);
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  max-height: 40vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.creditos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.creditos img {
+  width: 32px;
+  height: 32px;
+}
+
+/* ---------- Paneles de fin de etapa ---------- */
+
+.panel-fin {
+  background: var(--panel-fin);
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 1.2rem 1.6rem;
+  max-width: 480px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.panel-fin img {
+  max-width: 120px;
+}
+
+.fin-mensaje {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0.6rem 0;
+}
+
+/* ---------- Overlay de ayuda ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.overlay-caja {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.6rem;
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.overlay-caja h2 {
+  margin-top: 0;
+}
+
+.tabla-teclas {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.tabla-teclas th,
+.tabla-teclas td {
+  border: 1px solid #999;
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+}
+
+kbd {
+  background: #eee;
+  border: 1px solid #999;
+  border-radius: 4px;
+  padding: 0 0.3em;
+  font-family: inherit;
+  font-size: 0.9em;
+}
+
+.nota-ayuda {
+  font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 980px) {
+  .etapa1-grid,
+  .etapa2-grid,
+  .etapa4-grid,
+  .etapa3-listas {
+    grid-template-columns: 1fr;
+  }
+
+  .columna-zonas {
+    flex-direction: row;
+  }
+
+  .circulo-dropzone {
+    width: 120px;
+    height: 120px;
+  }
+
+  .linea-tiempo::before {
+    top: 60px;
+  }
+
+  .pila img {
+    width: 34px;
+    height: 34px;
+  }
+
+  #btn-cuento {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .zona-drops {
+    grid-template-columns: 1fr;
+  }
+
+  .columna-zonas {
+    flex-direction: column;
+  }
+
+  .linea-tiempo {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .linea-tiempo::before {
+    top: auto;
+    bottom: auto;
+    left: 60px;
+    right: auto;
+    height: 80%;
+    border-top: none;
+    border-left: 5px dashed #23522a;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar Pye - Proyectando tu futuro</title>
+  <link rel="icon" type="image/png" href="img/logo32.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <noscript>
+    <p>Esta aplicación necesita JavaScript habilitado para funcionar.</p>
+  </noscript>
+
+  <main>
+    <!-- Portada: avanza sola a los 3 segundos o con clic -->
+    <section id="portada">
+      <img src="img/portada.png" alt="Dar Pye - Proyectando tu futuro">
+    </section>
+
+    <!-- Etapa 1: Me gusta / No me gusta -->
+    <section id="etapa1">
+      <div id="panel-juego1" class="etapa1-grid">
+        <div class="columna-info">
+          <div id="panel-info" class="panel-info oculto" aria-live="polite">
+            <p><strong>Foto:</strong> <span id="info-nombre" class="info-nombre"></span></p>
+            <p><strong>Tipo:</strong> <span id="info-area"></span></p>
+            <p><strong>Descripción:</strong> <span id="info-descripcion"></span></p>
+          </div>
+        </div>
+
+        <div class="columna-foto">
+          <img id="foto-oficio" src="img/centro.png" alt="Foto del oficio" draggable="true">
+          <p id="contador-fotos" class="contador-fotos">foto 1 de 100</p>
+          <button id="btn-info" type="button">¿Qué es eso?</button>
+        </div>
+
+        <div class="columna-zonas">
+          <div class="dropzone" id="dz-gusta">
+            <img src="img/gusta.png" alt="">
+            <p class="dz-titulo">Me Gusta <span class="dz-contador" id="contador-gusta" aria-live="polite">(0)</span></p>
+            <p class="dz-pista">Soltá la foto acá (o tecla 1)</p>
+          </div>
+          <div class="dropzone" id="dz-nogusta">
+            <img src="img/nogusta.png" alt="">
+            <p class="dz-titulo">No Me Gusta <span class="dz-contador" id="contador-nogusta" aria-live="polite">(0)</span></p>
+            <p class="dz-pista">Soltá la foto acá (o tecla 2)</p>
+          </div>
+        </div>
+      </div>
+      <p class="instruccion">Arrastrá las fotos según tus intereses. Si no comprendés la foto, presioná el botón «¿Qué es eso?» o la tecla 0.</p>
+      <div id="fin-etapa1" class="panel-fin oculto"></div>
+    </section>
+
+    <!-- Etapa 2: Trabajo / Proyecto de vida / Pasatiempo / Ya no me gusta -->
+    <section id="etapa2">
+      <div id="panel-juego2" class="etapa2-grid">
+        <div class="columna-lista">
+          <h2>Tus gustos</h2>
+          <ul id="lista-gustos"></ul>
+        </div>
+
+        <div class="columna-preview">
+          <img id="preview-etapa2" class="preview-img" src="img/centro.png" alt="Vista previa del oficio seleccionado">
+        </div>
+
+        <div class="zona-drops">
+          <div class="dropzone" id="dz-trabajo">
+            <img src="img/trabajo.png" alt="">
+            <p class="dz-titulo">Trabajo <span class="dz-contador" id="contador-trabajo" aria-live="polite">(0)</span></p>
+            <p class="dz-pista">Soltá acá (o tecla 1)</p>
+          </div>
+          <div class="dropzone" id="dz-proyecto">
+            <img src="img/proyecto.png" alt="">
+            <p class="dz-titulo">Proyecto de vida <span class="dz-contador" id="contador-proyecto" aria-live="polite">(0)</span></p>
+            <p class="dz-pista">Soltá acá (o tecla 2)</p>
+          </div>
+          <div class="dropzone" id="dz-pasatiempo">
+            <img src="img/pasatiempo.png" alt="">
+            <p class="dz-titulo">Pasatiempo <span class="dz-contador" id="contador-pasatiempo" aria-live="polite">(0)</span></p>
+            <p class="dz-pista">Soltá acá (o tecla 3)</p>
+          </div>
+          <div class="dropzone" id="dz-ya-no">
+            <img src="img/nogusta.png" alt="">
+            <p class="dz-titulo">Ya no me gusta <span class="dz-contador" id="contador-ya-no" aria-live="polite">(0)</span></p>
+            <p class="dz-pista">Soltá acá (o tecla 4)</p>
+          </div>
+        </div>
+      </div>
+      <p class="instruccion">Arrastrá cada uno de tus gustos del listado a las categorías que le correspondan.</p>
+      <div id="fin-etapa2" class="panel-fin oculto"></div>
+    </section>
+
+    <!-- Etapa 3: línea de tiempo 1 / 7 / 15 años -->
+    <section id="etapa3">
+      <div id="panel-juego3">
+        <div class="etapa3-listas">
+          <div class="columna-lista" id="col-trabajo">
+            <h2>Trabajo</h2>
+            <ul id="lista-trabajo"></ul>
+          </div>
+          <div class="columna-lista" id="col-proyecto">
+            <h2>Proyecto de vida</h2>
+            <ul id="lista-proyecto"></ul>
+          </div>
+          <div class="columna-lista" id="col-ocio">
+            <h2>Pasatiempo</h2>
+            <ul id="lista-ocio"></ul>
+          </div>
+        </div>
+
+        <div class="linea-tiempo">
+          <div class="nodo-tiempo">
+            <div class="circulo-dropzone" id="circulo-1">
+              <div class="pila" id="pila-1"></div>
+            </div>
+            <p class="nodo-titulo">En 1 año <span class="dz-contador" id="contador-1" aria-live="polite">(0)</span></p>
+          </div>
+          <div class="nodo-tiempo">
+            <div class="circulo-dropzone" id="circulo-7">
+              <div class="pila" id="pila-7"></div>
+            </div>
+            <p class="nodo-titulo">En 7 años <span class="dz-contador" id="contador-7" aria-live="polite">(0)</span></p>
+          </div>
+          <div class="nodo-tiempo">
+            <div class="circulo-dropzone" id="circulo-15">
+              <div class="pila" id="pila-15"></div>
+            </div>
+            <p class="nodo-titulo">En 15 años <span class="dz-contador" id="contador-15" aria-live="polite">(0)</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="instruccion">Proyectando tu futuro: arrastrá cada foto elegida a la línea de tiempo.</p>
+      <div id="fin-etapa3" class="panel-fin oculto"></div>
+    </section>
+
+    <!-- Etapa 4: estadísticas, links y cuento -->
+    <section id="etapa4">
+      <div class="etapa4-grid">
+        <div class="panel-blanco">
+          <h2>Tus conclusiones</h2>
+          <div id="resumen"></div>
+          <canvas id="pie" width="360" height="300" role="img" aria-label="Visualización gráfica de áreas de interés"></canvas>
+        </div>
+
+        <div class="panel-blanco">
+          <h2>¿Dónde podés formarte?</h2>
+          <p class="texto-link">A continuación verás un enlace a cursos cortos relacionados con tus gustos que brinda el municipio de Merlo:</p>
+          <p><a href="https://www.merlo.gob.ar/artesyoficios/" target="_blank" rel="noopener">Escuela Municipal de Artes y Oficios</a></p>
+          <p class="texto-link">Podés acceder a cursos de los CFP (Centro de Formación Profesional) para concretar tus proyectos en el corto plazo.<br>
+            En Merlo hay 3 Centros de Formación Profesional: CFP401, CFP402 y CFP403. Podés ver la ubicación de ellos en el mapa y hacer clic para más información.</p>
+          <img class="mapa-cfp" src="img/Establecimientos/cfp.gif" alt="Mapa con la ubicación de los CFP de Merlo">
+          <div class="fila-logos">
+            <a href="http://catalogo.inet.edu.ar/institucion/centro-de-formacion-profesional-n-401-san-jose-1119" target="_blank" rel="noopener">
+              <img src="img/Establecimientos/401.png" alt="CFP 401">
+            </a>
+            <a href="http://catalogo.inet.edu.ar/institucion/referer:660/centro-de-formacia-n-profesional-n-402-1120" target="_blank" rel="noopener">
+              <img src="img/Establecimientos/402.png" alt="CFP 402">
+            </a>
+            <a href="http://catalogo.inet.edu.ar/institucion/referer:148/centro-de-formacia-n-profesional-n-403-5123" target="_blank" rel="noopener">
+              <img src="img/Establecimientos/403.png" alt="CFP 403">
+            </a>
+          </div>
+          <p class="texto-link">En Merlo podés formarte a mediano y largo plazo por medio de esta Universidad y este terciario, hacé clic en ellos:</p>
+          <div class="fila-logos">
+            <a href="http://www.uno.edu.ar" target="_blank" rel="noopener">
+              <img src="img/Establecimientos/UNO.png" alt="Universidad Nacional del Oeste">
+            </a>
+            <a href="https://isft177.edu.ar/" target="_blank" rel="noopener">
+              <img src="img/Establecimientos/ISFT177.png" alt="ISFT 177">
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-cuento">
+        <h2>Inventamos una historia a partir de tus gustos</h2>
+        <label for="api-key">Clave API de OpenAI (solo esta sesión)</label>
+        <input type="password" id="api-key" autocomplete="off">
+        <button id="btn-cuento" type="button">Generar cuento</button>
+        <div id="cuento" class="cuento oculto" aria-live="polite"></div>
+      </div>
+
+      <p class="instruccion">Compartí estas conclusiones con tus profesores o Equipo de Orientación Escolar.</p>
+      <footer class="creditos">
+        <img src="img/logo64.png" alt="Logo de Dar Pye">
+        <span>Por Pablo Mileti — <a href="https://github.com/pmileti/DarPye" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Overlay de ayuda: se cierra con Esc, F1 o H -->
+  <div id="ayuda" class="overlay oculto" role="dialog" aria-label="Ayuda y mapa de teclas">
+    <div class="overlay-caja">
+      <h2>Ayuda - Mapa de teclas</h2>
+      <table class="tabla-teclas">
+        <thead>
+          <tr><th scope="col">Contexto</th><th scope="col">Tecla</th><th scope="col">Acción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Global</td><td><kbd>Esc</kbd></td><td>Confirmar salida del programa</td></tr>
+          <tr><td>Global</td><td><kbd>F1</kbd> / <kbd>H</kbd></td><td>Abrir o cerrar esta ayuda</td></tr>
+          <tr><td>Etapa 1</td><td><kbd>1</kbd></td><td>Me gusta (pasa a la foto siguiente)</td></tr>
+          <tr><td>Etapa 1</td><td><kbd>2</kbd></td><td>No me gusta (pasa a la foto siguiente)</td></tr>
+          <tr><td>Etapa 1</td><td><kbd>0</kbd></td><td>¿Qué es eso? (información por 5 segundos)</td></tr>
+          <tr><td>Etapa 2</td><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Navegar el listado</td></tr>
+          <tr><td>Etapa 2</td><td><kbd>1</kbd></td><td>Trabajo</td></tr>
+          <tr><td>Etapa 2</td><td><kbd>2</kbd></td><td>Proyecto de vida</td></tr>
+          <tr><td>Etapa 2</td><td><kbd>3</kbd></td><td>Pasatiempo</td></tr>
+          <tr><td>Etapa 2</td><td><kbd>4</kbd></td><td>Ya no me gusta</td></tr>
+          <tr><td>Etapa 3</td><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Cambiar de lista activa</td></tr>
+          <tr><td>Etapa 3</td><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Seleccionar ítem</td></tr>
+          <tr><td>Etapa 3</td><td><kbd>1</kbd></td><td>En 1 año</td></tr>
+          <tr><td>Etapa 3</td><td><kbd>2</kbd></td><td>En 7 años</td></tr>
+          <tr><td>Etapa 3</td><td><kbd>3</kbd></td><td>En 15 años</td></tr>
+          <tr><td>Etapa 4</td><td><kbd>Enter</kbd></td><td>Generar cuento (con el campo de la clave enfocado)</td></tr>
+        </tbody>
+      </table>
+      <p class="nota-ayuda">Si el teclado numérico no escribe números, revisá que <strong>NumLock</strong> esté activado: con NumLock apagado, el numpad emite flechas y eso no puede reinterpretarse de forma confiable.</p>
+      <p class="nota-ayuda">Cerrá esta ayuda con <kbd>Esc</kbd>, <kbd>F1</kbd> o <kbd>H</kbd>.</p>
+    </div>
+  </div>
+
+  <script src="datos.js"></script>
+  <script src="estado.js"></script>
+  <script src="teclado.js"></script>
+  <script src="etapa1.js"></script>
+  <script src="etapa2.js"></script>
+  <script src="etapa3.js"></script>
+  <script src="etapa4.js"></script>
+</body>
+</html>
