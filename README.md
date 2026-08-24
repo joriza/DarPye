@@ -9,23 +9,80 @@ Durante muchos años, junto con el Equipo de Orientación Escolar (EOE) de la es
 
 # Modo de uso para devs:
 
-Esta aplicación utiliza Tkinter como GUI junto a otros módulos que deberán ser instalados: matplotlib, numpy, pandas, pillow y openai. Las dependencias están indicadas en el correspondiente archivo requeriments.txt y podrán ser instaladas mediante el comando:
+Esta aplicación utiliza Tkinter como GUI junto a otros módulos que deberán ser instalados: matplotlib, numpy, pandas, pillow y openai. Las dependencias están indicadas en el correspondiente archivo requirements.txt.
+
+## Versión de Python recomendada
+
+Las versiones de las dependencias están fijadas en `requirements.txt` (por ejemplo `numpy==1.19.5`, `pandas==1.1.5` y `matplotlib==3.3.4`) y solo compilan e instalan correctamente en **Python 3.9 o inferior**. Si utilizás una versión más nueva (3.10 o superior), la instalación de esos paquetes fallará al intentar compilarlos.
+
+## Entorno virtual
+
+Se recomienda utilizar un entorno virtual (`venv`) para aislar las dependencias del proyecto y no afectar los paquetes instalados en el sistema:
+
+### 1. Crear el entorno virtual
+
+Desde la carpeta raíz del proyecto:
+
+```
+python -m venv venv
+```
+
+### 2. Activar el entorno virtual
+
+**Windows (PowerShell):**
+
+```
+.\venv\Scripts\Activate.ps1
+```
+
+> **Nota:** Si PowerShell bloquea la ejecución del script con un error del tipo *"running scripts is disabled on this system"*, habilitá la ejecución de scripts para tu usuario con el siguiente comando y volvé a intentar:
+>
+> ```
+> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -ScopeCurrentUser
+> ```
+
+**Windows (cmd):**
+
+```
+venv\Scripts\activate.bat
+```
+
+**Linux / macOS:**
+
+```
+source venv/bin/activate
+```
+
+Sabés que el entorno quedó activo porque aparece el prefijo `(venv)` al inicio de la línea de la consola.
+
+### 3. Instalar las dependencias
+
+Con el entorno virtual activado:
 
 ```
 pip install -r requirements.txt
 ```
 
+### 4. Configurar la API Key de OpenAI
+
 **Importante:** Esta aplicación utiliza el chat GPT-3 de OpenAI para generar un cuento final. En la línea 188 de stage4.py cada dev deberá colocar su propia API Key:
 
 ```
 openai.api_key = "INGRESE SU API KEY AQUI"
-
 ```
 
-Finalmente para lanzar la aplicación se ejecuta desde consola:
+### 5. Ejecutar la aplicación
 
 ```
 python DarPye.pyw
+```
+
+### 6. Salir del entorno virtual
+
+Al finalizar la sesión de trabajo, para desactivar el entorno:
+
+```
+deactivate
 ```
 
 # Acerca de la aplicación Dar Pye
