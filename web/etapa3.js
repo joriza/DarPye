@@ -74,7 +74,7 @@
           li.dataset.id = String(oficio.id);
           const mini = document.createElement('img');
           mini.className = 'miniatura';
-          mini.src = 'img/Oficios/small/' + oficio.id + '.png';
+          mini.src = 'img/Oficios/small/' + oficio.id + '.jpg';
           mini.alt = '';
           li.appendChild(mini);
         }
@@ -190,7 +190,7 @@
   function apilarMiniatura(destino, id, nombre) {
     const pila = document.getElementById(PILAS[destino]);
     const img = document.createElement('img');
-    img.src = 'img/Oficios/small/' + id + '.png';
+    img.src = 'img/Oficios/small/' + id + '.jpg';
     img.alt = nombre;
     img.title = nombre;
     pila.appendChild(img);

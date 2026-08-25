@@ -60,7 +60,7 @@
   function renderFoto() {
     const oficio = oficioActual();
     const foto = document.getElementById('foto-oficio');
-    foto.src = 'img/Oficios/' + oficio.id + '.png';
+    foto.src = 'img/Oficios/' + oficio.id + '.jpg';
     foto.alt = oficio.nombre_profesion;
     document.getElementById('contador-fotos').textContent =
       'foto ' + (indiceFoto + 1) + ' de ' + barajados.length;

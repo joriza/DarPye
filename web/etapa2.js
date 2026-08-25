@@ -46,7 +46,7 @@
 
       const mini = document.createElement('img');
       mini.className = 'miniatura';
-      mini.src = 'img/Oficios/small/' + oficio.id + '.png';
+      mini.src = 'img/Oficios/small/' + oficio.id + '.jpg';
       mini.alt = '';
 
       const nombre = document.createElement('span');
@@ -162,7 +162,7 @@
     if (li) {
       li.scrollIntoView({ block: 'nearest' });
       const preview = document.getElementById('preview-etapa2');
-      preview.src = 'img/Oficios/' + li.dataset.id + '.png';
+      preview.src = 'img/Oficios/' + li.dataset.id + '.jpg';
       preview.alt = li.dataset.nombre;
     }
   }
