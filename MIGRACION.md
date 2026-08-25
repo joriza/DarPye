@@ -91,6 +91,27 @@ web elimina ese requisito por completo: basta un navegador.
   intrusivo en campos de texto.
 - **Cero instalación**: carpeta `web/` copiable a un pendrive.
 
+## Optimización de almacenamiento (rama `260825`)
+
+El 97% del peso de `web/` eran las 200 fotos de oficios almacenadas como PNG
+(38,3 MB en grandes de 640×427 + 6,5 MB en miniaturas de 240×161), un formato sin
+pérdida inadecuado para fotos fotográficas. Ninguna de las 200 imágenes usaba
+canal alfa, por lo que la conversión a JPEG no perdía información relevante.
+
+Cambios aplicados:
+
+- Conversión PNG → JPEG calidad 80 (grandes) y 75 (miniaturas), nombres
+  preservados, dimensiones intactas.
+- Actualizadas las referencias de ruta en `etapa1.js`, `etapa2.js` y `etapa3.js`
+  (los íconos de UI permanecen en PNG: son chicos y pueden requerir transparencia).
+- Eliminados los `punteros/*.png` duplicados: el CSS solo usa los `.cur`.
+
+Resultado: **46,24 MB → 7,19 MB (−84%)**, manteniendo la carpeta autocontenida y
+ejecutable con doble clic. La calidad visual fue validada por el autor sobre una
+muestra del 10% de las imágenes, sin diferencia perceptible. Se eligió JPEG por
+compatibilidad universal; WebP habría ahorrado ~2 MB más a costa de navegadores
+anteriores a ~2020, un riesgo innecesario en el contexto escolar.
+
 ## Cómo ejecutar
 
 Abrir `web/index.html` con doble clic. No requiere servidor. Si algún navegador
@@ -108,6 +129,12 @@ y abrir `http://localhost:8000`.
 - Sintaxis verificada (`node --check`) en los 7 archivos JS.
 - Sin `import`/`export`, sin `localStorage`, único `fetch` externo a
   `api.openai.com`.
+- Optimización de imágenes validada visualmente (muestra del 10%, sin pérdida
+  perceptible) y verificada dimensionalmente (640×427, 100/100 por carpeta).
+- Despliegue multiusuario verificado conceptualmente: la app es 100% de lectura
+  y el estado vive en la memoria del navegador de cada terminal, por lo que
+  puede ejecutarse desde una carpeta compartida de Windows (UNC) con sesiones
+  independientes por terminal.
 
 ## Versión de escritorio (legacy)
 

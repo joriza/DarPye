@@ -10,7 +10,7 @@ Durante muchos años, junto con el Equipo de Orientación Escolar (EOE) de la es
 
 # Modo de uso:
 
-Abrí `web/index.html` con doble clic. No requiere servidor, ni Python, ni instalación de ningún tipo: basta un navegador. La carpeta `web/` es autocontenida y puede copiarse a un pendrive o compartirse tal cual.
+Abrí `web/index.html` con doble clic. No requiere servidor, ni Python, ni instalación de ningún tipo: basta un navegador. La carpeta `web/` es autocontenida (≈7 MB con las 100 fotos ya optimizadas), puede copiarse a un pendrive o compartirse tal cual.
 
 **Operación por teclado numérico** (además del arrastre con mouse):
 
